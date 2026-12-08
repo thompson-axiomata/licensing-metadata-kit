@@ -5,13 +5,23 @@
 
 <p align="center"><b>by <a href="https://thompsonaxiomata.com/about?utm_source=github&utm_medium=readme&utm_campaign=licensing-metadata-kit">Brent Alexander Thompson</a> · <a href="https://thompsonaxiomata.com/?utm_source=github&utm_medium=readme&utm_campaign=licensing-metadata-kit">Thompson Axiomata LLC</a></b><br><a href="https://thompsonaxiomata.com/services?utm_source=github&utm_medium=readme&utm_campaign=licensing-metadata-kit">Services</a> · <a href="https://thompsonaxiomata.com/offerings/?utm_source=github&utm_medium=readme&utm_campaign=licensing-metadata-kit">Offerings</a> · <a href="https://learn.thompsonaxiomata.com/?utm_source=github&utm_medium=readme&utm_campaign=licensing-metadata-kit">Learn</a> · <a href="https://demo.thompsonaxiomata.com/?utm_source=github&utm_medium=readme&utm_campaign=licensing-metadata-kit">Demos</a> · <a href="https://thompsonaxiomata.com/contact?service=Data+Licensing&utm_source=github&utm_medium=readme&utm_campaign=licensing-metadata-kit">Book a call</a></p>
 
-Before you sell, share or train on a dataset you need to know **where it came from and what its licenses allow**. This kit gives every dataset a small machine-readable card and checks the whole set for conflicts.
+**Give every dataset a machine-readable licence and lineage card, and catch conflicts before a deal or an audit does.**
 
-- **Dataset cards** in JSON-LD using open W3C vocabularies: [DCAT](https://www.w3.org/TR/vocab-dcat-3/) (catalogue), [ODRL](https://www.w3.org/TR/odrl-model/) (permissions and prohibitions), [PROV](https://www.w3.org/TR/prov-o/) (derived-from lineage).
-- **Licenses** referenced by [SPDX](https://spdx.org/licenses/) URL.
-- **Checker** that flags missing metadata, provenance gaps and license conflicts across the lineage.
+<p align="center"><img src="docs/how-it-works.png" width="860" alt="Sample lineage: a non-commercial source inside a commercial product is flagged"></p>
 
-Standard library only. Python 3.11+.
+## Why it matters
+
+Before you sell, share or train on data you need to know where it came from and what its licences allow. One non-commercial source buried in a commercial product can stall a sale or trigger a takedown. This kit records licence and provenance as open-standard metadata and checks the whole lineage automatically.
+
+- **Dataset cards** in JSON-LD using W3C vocabularies: [DCAT](https://www.w3.org/TR/vocab-dcat-3/) (catalogue), [ODRL](https://www.w3.org/TR/odrl-model/) (permissions and prohibitions), [PROV](https://www.w3.org/TR/prov-o/) (derived-from lineage).
+- **Licences** referenced by [SPDX](https://spdx.org/licenses/) URL.
+- **Checker** that flags missing metadata, provenance gaps and licence conflicts.
+
+## How it works
+
+<p align="center"><img src="docs/demo-output.png" width="860" alt="lmk output: 3 cards pass, sales-forecast fails"></p>
+
+The checker loads every `*.jsonld` card in a folder, follows `prov:wasDerivedFrom` links, and compares each card's licence and ODRL policy with its sources. Standard library only: no dependencies beyond Python 3.11+.
 
 > **Thompson Axiomata LLC** builds this kind of system for clients. Licensing data in or out, or preparing datasets for AI training? Get the provenance and license review done before the deal or the audit. [Talk to Brent Alexander Thompson](https://thompsonaxiomata.com/contact?service=Data+Licensing&utm_source=github&utm_medium=readme&utm_campaign=licensing-metadata-kit).
 
@@ -22,22 +32,6 @@ uv sync
 uv run lmk cards/
 uv run pytest
 ```
-
-Output:
-
-```text
-ok    https://data.example.com/datasets/county-census  [CC-BY-4.0]
-ok    https://data.example.com/datasets/regional-index  [CC-BY-4.0]
-FAIL  https://data.example.com/datasets/sales-forecast  [CC-BY-4.0]
-      - source https://data.example.com/datasets/county-census (CC-BY-4.0) requires attribution: add dct:bibliographicCitation
-      - permits commercialize but source https://data.example.com/datasets/weather-research is CC-BY-NC-4.0
-      - source https://data.example.com/datasets/weather-research (CC-BY-NC-4.0) requires attribution: add dct:bibliographicCitation
-ok    https://data.example.com/datasets/weather-research  [CC-BY-NC-4.0]
-
-4 cards, 1 with problems
-```
-
-The forecast mixes a non-commercial research set into a product that is offered commercially. That is exactly the kind of issue that surfaces late in a deal or an audit.
 
 ## A card
 
@@ -64,17 +58,26 @@ Full examples are in [`cards/`](cards/).
 | Rule | Example finding |
 |---|---|
 | Required fields | `missing dct:publisher` |
-| Known license | `license 'MyLicense' is not a recognised SPDX data license` |
+| Known licence | `license 'MyLicense' is not a recognised SPDX data license` |
 | Non-commercial sources | `permits commercialize but source … is CC-BY-NC-4.0` |
 | Share-alike sources | `source … is share-alike (ODbL-1.0); this card must use ODbL-1.0` |
 | Attribution | `source … requires attribution: add dct:bibliographicCitation` |
 | Provenance gaps | `source … has no card (provenance gap)` |
 
-Exit code is 1 when any card has a problem, so it works as a CI gate. The license table lives in `src/lmk/check.py` and is easy to extend.
+The exit code is 1 when any card has a problem, so it works as a CI gate. The licence table lives in `src/lmk/check.py` and is easy to extend.
 
-## Scope
+## Project layout
 
-A starting point for a data licensing programme, not legal advice. Production engagements add contract-specific licenses, catalog integration, and review workflows for incoming and outgoing data.
+| Path | Purpose |
+|---|---|
+| `src/lmk/check.py` | Card loading, licence table, compatibility rules |
+| `src/lmk/__main__.py` | Command-line interface |
+| `cards/` | Four sample dataset cards |
+| `tests/` | pytest suite |
+
+## Scope and next steps
+
+A starting point for a data licensing programme, not legal advice. Client engagements add contract-specific licences, catalog integration, and review workflows for incoming and outgoing data.
 
 ## Work with Thompson Axiomata
 

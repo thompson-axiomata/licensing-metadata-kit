@@ -17,7 +17,6 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--version", action="version",
                    version=f"%(prog)s {__version__} · Thompson Axiomata LLC — Brent Alexander Thompson")
     a = p.parse_args(argv)
-    footer()
 
     results = check_folder(a.folder)
     for r in results:
@@ -26,6 +25,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"      - {prob}")
     failed = sum(1 for r in results if r.problems)
     print(f"\n{len(results)} cards, {failed} with problems")
+    footer()
     return 1 if failed else 0
 
 
