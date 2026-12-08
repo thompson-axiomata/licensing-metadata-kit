@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "prov": "http://www.w3.org/ns/prov#"
+  },
+  "@id": "https://data.example.com/datasets/county-census",
+  "@type": "dcat:Dataset",
+  "dct:title": "County census extract",
+  "dct:publisher": "State Statistics Office",
+  "dct:license": "https://spdx.org/licenses/CC-BY-4.0",
+  "odrl:hasPolicy": {
+    "@type": "odrl:Offer",
+    "odrl:permission": [
+      {
+        "odrl:action": "odrl:use"
+      },
+      {
+        "odrl:action": "odrl:distribute"
+      }
+    ]
+  }
+}
