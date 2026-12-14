@@ -30,6 +30,7 @@ The checker loads every `*.jsonld` card in a folder, follows `prov:wasDerivedFro
 ```bash
 uv sync
 uv run lmk cards/
+uv run lmk cards/ --mermaid   # lineage diagram
 uv run pytest
 ```
 
@@ -52,6 +53,23 @@ uv run pytest
 ```
 
 Full examples are in [`cards/`](cards/).
+
+## Lineage figure
+
+`lmk cards/ --mermaid` prints the provenance graph as Mermaid, which GitHub renders. Cards with problems are red. Paste it into a PR, wiki or data catalog page:
+
+```mermaid
+flowchart LR
+  d0["County census extract<br/>CC-BY-4.0"]
+  d1["Regional demand index<br/>CC-BY-4.0"]
+  d0 --> d1
+  d2["Retail sales forecast<br/>CC-BY-4.0"]
+  class d2 fail
+  d0 --> d2
+  d3 --> d2
+  d3["Station weather research set<br/>CC-BY-NC-4.0"]
+  classDef fail fill:#fde8e8,stroke:#c0392b
+```
 
 ## Rules checked
 

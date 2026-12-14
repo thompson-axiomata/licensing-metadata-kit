@@ -82,4 +82,28 @@ def check_card(card: dict, cards: dict[str, dict]) -> Result:
 def check_folder(folder: Path) -> list[Result]:
     cards = load_cards(folder)
     return [check_card(c, cards) for c in cards.values()]
+
+
+def to_mermaid(folder: Path) -> str:
+    """Lineage figure: one node per card (red when it has problems), arrows source -> derived.
+
+    GitHub renders the output when pasted into a ```mermaid block.
+    """
+    cards = load_cards(folder)
+    ids = {cid: f"d{i}" for i, cid in enumerate(cards)}
+    lines = ["flowchart LR"]
+    for cid, card in cards.items():
+        res = check_card(card, cards)
+        title = card.get("dct:title", cid)
+        lines.append(f'  {ids[cid]}["{title}<br/>{res.license}"]')
+        if res.problems:
+            lines.append(f"  class {ids[cid]} fail")
+        for src in card.get("prov:wasDerivedFrom", []):
+            if src not in ids:
+                ids[src] = f"d{len(ids)}"
+                name = src.rsplit("/", 1)[-1]
+                lines += [f'  {ids[src]}["{name}<br/>no card"]', f"  class {ids[src]} fail"]
+            lines.append(f"  {ids[src]} --> {ids[cid]}")
+    lines.append("  classDef fail fill:#fde8e8,stroke:#c0392b")
+    return "\n".join(lines) + "\n"
 # Thompson Axiomata LLC — Brent Alexander Thompson
