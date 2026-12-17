@@ -15,6 +15,7 @@ lmk = "lmk.__main__:main"
 
 [project.urls]
 Homepage = "https://thompsonaxiomata.com/?utm_source=pypi&utm_campaign=licensing-metadata-kit"
+Documentation = "https://github.com/thompson-axiomata/licensing-metadata-kit/blob/main/docs/ARCHITECTURE.md"
 "Work with us" = "https://thompsonaxiomata.com/contact?service=Data+Licensing&utm_source=pypi&utm_campaign=licensing-metadata-kit"
 
 [dependency-groups]
