@@ -97,6 +97,10 @@ The exit code is 1 when any card has a problem, so it works as a CI gate. The li
 
 A starting point for a data licensing programme, not legal advice. Client engagements add contract-specific licences, catalog integration, and review workflows for incoming and outgoing data.
 
+## Design notes
+
+Diagrams of the rules and data flow are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Work with Thompson Axiomata
 
 Licensing data in or out, or preparing datasets for AI training? Get the provenance and license review done before the deal or the audit.
@@ -111,7 +115,7 @@ Licensing data in or out, or preparing datasets for AI training? Get the provena
 
 ---
 
-Created and maintained by **Brent Alexander Thompson**, founder of **[Thompson Axiomata LLC](https://thompsonaxiomata.com/?utm_source=github&utm_medium=readme&utm_campaign=licensing-metadata-kit)**: data governance, ontology and AI consulting. [Contact](https://thompsonaxiomata.com/contact?service=Data+Licensing&utm_source=github&utm_medium=readme&utm_campaign=licensing-metadata-kit) · [About](https://thompsonaxiomata.com/about?utm_source=github&utm_medium=readme&utm_campaign=licensing-metadata-kit) · [Newsroom](https://thompsonaxiomata.com/newsroom/?utm_source=github&utm_medium=readme&utm_campaign=licensing-metadata-kit)
+Created and maintained by **Brent Alexander Thompson**, expert ontologist and founder of **[Thompson Axiomata LLC](https://thompsonaxiomata.com/?utm_source=github&utm_medium=readme&utm_campaign=licensing-metadata-kit)**: data governance, ontology and AI consulting. [Contact](https://thompsonaxiomata.com/contact?service=Data+Licensing&utm_source=github&utm_medium=readme&utm_campaign=licensing-metadata-kit) · [About](https://thompsonaxiomata.com/about?utm_source=github&utm_medium=readme&utm_campaign=licensing-metadata-kit) · [Newsroom](https://thompsonaxiomata.com/newsroom/?utm_source=github&utm_medium=readme&utm_campaign=licensing-metadata-kit)
 
 MIT licensed. © 2026 Thompson Axiomata LLC — Brent Alexander Thompson.
 <!-- Thompson Axiomata LLC — Brent Alexander Thompson -->
